@@ -11,11 +11,12 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const MAX_CHARS = 280;
+const REPLY = "k";
 
 function buildExcuse(): string {
   const opener = "I scrolled to the bottom of your three paragraphs";
   const middle = "like terms and conditions and hit Accept:";
-  return `${opener} ${middle} k.`;
+  return `${opener} ${middle} ${REPLY}.`;
 }
 
 function assertGate(line: string): void {
@@ -23,6 +24,7 @@ function assertGate(line: string): void {
   if (line.includes("\n")) problems.push("must be exactly one line");
   if (line.length > MAX_CHARS) problems.push(`over ${MAX_CHARS} characters`);
   if (line !== line.trim()) problems.push("leading or trailing space");
+  if (!line.endsWith(`${REPLY}.`)) problems.push("must end with the reply itself");
   if (problems.length > 0) {
     throw new Error(`entry fails the gate: ${problems.join("; ")}`);
   }
